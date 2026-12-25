@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Available Jobs</h1>
+
+    {% if session.role == 'mechanic' %}
+        <p>Logged in as {{ session.username }}</p>
+    {% else %}
+        <p><a href="/login">Log in as a mechanic</a> to pick jobs.</p>
+    {% endif %}
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="job-card">
+                <strong>{{ job.machine }}</strong> — {{ job.problem }}<br>
+                Location: {{ job.location }}<br>
+                <strong>Status:</strong> {{ job.status or 'Open' }}<br>
+
+                {% if job.photo %}
+                    <img src="{{ url_for('static', filename='uploads/' + job.photo) }}" 
+                         alt="Job photo" style="max-width: 300px; margin-top: 10px;">
+                {% endif %}
+
+                {% if session.role == 'mechanic' and job.status != 'Complete' and not job.claimed_by %}
+                    <form method="POST" action="/pick/{{ job.id }}" style="margin-top: 10px;">
+                        <button type="submit">Pick this job</button>
+                    </form>
+                {% elif job.claimed_by %}
+                    <p><em>Claimed by {{ job.claimed_by }}</em></p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No jobs available right now.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to home</a>
+</div>
+</body>
+</html>

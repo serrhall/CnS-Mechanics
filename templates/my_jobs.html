@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>My Jobs</title>
+</head>
+<body>
+    <h1>My Jobs</h1>
+    <p>Jobs you have posted:</p>
+    
+    {% if jobs %}
+        {% for job in jobs %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <strong>{{ job.machine }}</strong> — {{ job.problem }}<br>
+                Location: {{ job.location }}<br>
+                {% if job.photo %}
+                    <img src="{{ url_for('static', filename='uploads/' + job.photo) }}" 
+                         alt="Job photo" style="max-width: 300px; margin-top: 10px;">
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't posted any jobs yet.</p>
+    {% endif %}
+    
+    <a href="/">Back to home</a> | 
+    <a href="/post">Post a new job</a>
+</body>
+</html>

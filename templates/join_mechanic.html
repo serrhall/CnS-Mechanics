@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Join as a Mechanic</title>
+</head>
+<body>
+    <h1>Join as a Mechanic</h1>
+    <form method="POST">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Specialty (e.g. Hydraulics, Diesel, Electrical):</label><br>
+        <input type="text" name="specialty" required><br><br>
+
+        <label>Service Area / Location:</label><br>
+        <input type="text" name="location"><br><br>
+
+        <label>Phone:</label><br>
+        <input type="text" name="phone"><br><br>
+
+        <button type="submit">Join</button>
+    </form>
+    <br>
+    <a href="/">Back to home</a>
+</body>
+</html>

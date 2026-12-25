@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: cns-mechanics
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn cns_app:app"

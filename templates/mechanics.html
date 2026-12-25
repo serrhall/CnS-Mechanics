@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Mechanics</title>
+</head>
+<body>
+    <h1>Registered Mechanics</h1>
+    
+    {% if mechanics %}
+        {% for mech in mechanics %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <strong>{{ mech.name }}</strong><br>
+                Specialty: {{ mech.specialty }}<br>
+                Area: {{ mech.location }}<br>
+                Phone: {{ mech.phone }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No mechanics have joined yet.</p>
+    {% endif %}
+    
+    <a href="/">Back to home</a> | 
+    <a href="/join-mechanic">Join as a Mechanic</a>
+</body>
+</html>

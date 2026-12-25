@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Post a Job</title>
+</head>
+<body>
+    <h1>Post a Job</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Machine (make/model):</label><br>
+        <input type="text" name="machine" required><br><br>
+
+        <label>Serial Number</label><br>
+        <input type="text" name="serial number"><br><br>
+
+        <label>Problem:</label><br>
+        <textarea name="problem" rows="4" required></textarea><br><br>
+
+        <label>Location:</label><br>
+        <input type="text" name="location"><br><br>
+
+        <label>Photo:</label><br>
+        <input type="file" name="photo" accept="image/*"><br><br>
+
+        <button type="submit">Post Job</button>
+    </form>
+    <br>
+    <a href="/">Back to home</a>
+</body>
+</html>
