@@ -23,6 +23,14 @@
         <p>You haven't posted any jobs yet.</p>
     {% endif %}
     
+    {% if job.status != 'Complete' %}
+    <form method="POST" action="/delete/{{ job.id }}" 
+          onsubmit="return confirm('Delete this job?');" 
+          style="margin-top: 10px;">
+        <button type="submit" style="background-color: #cc0000;">Delete Job</button>
+    </form>
+    {% endif %}
+
     <a href="/">Back to home</a> | 
     <a href="/post">Post a new job</a>
 </body>

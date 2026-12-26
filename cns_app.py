@@ -100,6 +100,34 @@ def login():
 
     return render_template("login.html")
 
+@app.route("/delete/<int:job_id>", methods=["POST"])
+def delete_job(job_id):
+    if "user_id" not in session:
+        flash("Please log in.")
+        return redirect(url_for("login"))
+
+    with get_db() as conn:
+        # Only the customer who posted the job can delete it
+        job = conn.execute(
+            "SELECT * FROM jobs WHERE id = ? AND user_id = ?",
+            (job_id, session["user_id"])
+        ).fetchone()
+
+        if job:
+            # Optional: delete the photo file if it exists
+            if job["photo"]:
+                photo_path = os.path.join(app.config["UPLOAD_FOLDER"], job["photo"])
+                if os.path.exists(photo_path):
+                    os.remove(photo_path)
+
+            conn.execute("DELETE FROM jobs WHERE id = ?", (job_id,))
+            conn.commit()
+            flash("Job deleted.")
+        else:
+            flash("You can only delete your own jobs.")
+
+    return redirect(url_for("my_jobs"))
+    
 @app.route("/logout")
 def logout():
     session.clear()
