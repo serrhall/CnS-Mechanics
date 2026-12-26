@@ -1,21 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>My Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<div class="container">
     <h1>My Jobs</h1>
     <p>Jobs you have posted:</p>
     
     {% if jobs %}
         {% for job in jobs %}
-            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+            <div class="job-card">
                 <strong>{{ job.machine }}</strong> — {{ job.problem }}<br>
                 Location: {{ job.location }}<br>
+                <strong>Status:</strong> {{ job.status or 'Open' }}<br>
+
                 {% if job.photo %}
                     <img src="{{ url_for('static', filename='uploads/' + job.photo) }}" 
                          alt="Job photo" style="max-width: 300px; margin-top: 10px;">
+                {% endif %}
+
+                {% if job.status != 'Complete' %}
+                    <form method="POST" action="/delete/{{ job.id }}" 
+                          onsubmit="return confirm('Delete this job?');" 
+                          style="margin-top: 10px;">
+                        <button type="submit" style="background-color: #cc0000;">Delete Job</button>
+                    </form>
                 {% endif %}
             </div>
         {% endfor %}
@@ -23,15 +34,9 @@
         <p>You haven't posted any jobs yet.</p>
     {% endif %}
     
-    {% if job.status != 'Complete' %}
-    <form method="POST" action="/delete/{{ job.id }}" 
-          onsubmit="return confirm('Delete this job?');" 
-          style="margin-top: 10px;">
-        <button type="submit" style="background-color: #cc0000;">Delete Job</button>
-    </form>
-    {% endif %}
-
+    <br>
     <a href="/">Back to home</a> | 
     <a href="/post">Post a new job</a>
+</div>
 </body>
 </html>
