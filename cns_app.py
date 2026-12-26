@@ -99,6 +99,55 @@ def login():
             flash("Invalid username or password.")
 
     return render_template("login.html")
+    
+@app.route("/edit/<int:job_id>", methods=["GET", "POST"])
+def edit_job(job_id):
+    if "user_id" not in session or session.get("role") != "customer":
+        flash("Please log in as a customer.")
+        return redirect(url_for("login"))
+
+    with get_db() as conn:
+        job = conn.execute(
+            "SELECT * FROM jobs WHERE id = ? AND user_id = ?",
+            (job_id, session["user_id"])
+        ).fetchone()
+
+        if not job:
+            flash("Job not found or you don't have permission.")
+            return redirect(url_for("my_jobs"))
+
+        if request.method == "POST":
+            machine = request.form.get("machine")
+            problem = request.form.get("problem")
+            location = request.form.get("location")
+
+            photo_filename = job["photo"]  # keep old photo by default
+
+            if "photo" in request.files:
+                photo = request.files["photo"]
+                if photo.filename != "":
+                    # Delete old photo if it exists
+                    if job["photo"]:
+                        old_path = os.path.join(app.config["UPLOAD_FOLDER"], job["photo"])
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    # Save new photo
+                    filename = secure_filename(photo.filename)
+                    photo.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+                    photo_filename = filename
+
+            if machine and problem:
+                conn.execute(
+                    """UPDATE jobs 
+                       SET machine = ?, problem = ?, location = ?, photo = ? 
+                       WHERE id = ?""",
+                    (machine, problem, location or "Not specified", photo_filename, job_id)
+                )
+                conn.commit()
+                flash("Job updated.")
+                return redirect(url_for("my_jobs"))
+
+    return render_template("edit_job.html", job=job)
 
 @app.route("/delete/<int:job_id>", methods=["POST"])
 def delete_job(job_id):
@@ -127,7 +176,7 @@ def delete_job(job_id):
             flash("You can only delete your own jobs.")
 
     return redirect(url_for("my_jobs"))
-    
+
 @app.route("/logout")
 def logout():
     session.clear()

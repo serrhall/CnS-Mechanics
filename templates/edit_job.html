@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Edit Job</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Machine (make/model):</label><br>
+        <input type="text" name="machine" value="{{ job.machine }}" required><br><br>
+
+        <label>Problem:</label><br>
+        <textarea name="problem" rows="4" required>{{ job.problem }}</textarea><br><br>
+
+        <label>Location:</label><br>
+        <input type="text" name="location" value="{{ job.location }}"><br><br>
+
+        <label>New Photo (optional):</label><br>
+        <input type="file" name="photo" accept="image/*"><br>
+        {% if job.photo %}
+            <p>Current photo:</p>
+            <img src="{{ url_for('static', filename='uploads/' + job.photo) }}" 
+                 alt="Current photo" style="max-width: 200px;">
+        {% endif %}
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+    <br>
+    <a href="/my-jobs">Back to My Jobs</a>
+</div>
+</body>
+</html>

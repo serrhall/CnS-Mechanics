@@ -26,6 +26,9 @@
                           onsubmit="return confirm('Delete this job?');" 
                           style="margin-top: 10px;">
                         <button type="submit" style="background-color: #cc0000;">Delete Job</button>
+                        <a href="/edit/{{ job.id }}" style="margin-right: 10px;">
+                        <button type="button">Edit Job</button>
+                        </a>
                     </form>
                 {% endif %}
             </div>
