@@ -48,9 +48,27 @@ a:hover {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;   /* changed from space-between */
 }
 
+/* Stack the boxes on phones */
+@media (max-width: 600px) {
+    .choices {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .choice {
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;          /* remove forced height */
+        margin: 10px 0;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
 form {
     margin-top: 20px;
 }
