@@ -7,6 +7,16 @@ body {
     color: #333;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+}
+
 h1, h2 {
     color: #1a1a1a;
 }
